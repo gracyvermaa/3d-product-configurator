@@ -155,7 +155,7 @@ function TentViewer({ modelUrl, panelColors, panelDesigns }: TentViewerProps) {
           key={canvasKey}
           camera={{ position: [3.8, 2.8, 4.4], fov: 36 }}
           dpr={[1, 2]}
-          gl={{ antialias: true, alpha: false }}
+          gl={{ antialias: true, alpha: false, preserveDrawingBuffer: true }}
         >
           <color attach="background" args={["#f5f6f7"]} />
           <ambientLight intensity={1.65} />

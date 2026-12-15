@@ -184,6 +184,10 @@ function App() {
     let previewImage: string | undefined;
 
     if (canvas && !previewCardRef.current?.querySelector(".model-loading")) {
+      await new Promise<void>((resolve) => {
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+      });
+
       try {
         const image = canvas.toDataURL("image/png");
         if (image.length > 5000) previewImage = image;
